@@ -1,26 +1,5 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ name }} - Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/static/css/style.css">
-</head>
-<body>
-    <header class="site-header">
-        <div class="container">
-            <a href="#profile" class="brand">{{ name }}</a>
-            <nav>
-                <a href="{% url 'main:show_main' %}">Profile</a>
-                <a href="{% url 'main:show_experience' %}">Experience</a>
-                <a href="{% url 'main:show_skills' %}">Skills</a>
-            </nav>
-        </div>
-    </header>
-
+{% extends 'base.html' %}
+{% block content %}
     <main>
         <section class="hero" id="profile">
             <div class="container hero-grid">
@@ -43,6 +22,10 @@
                             <dt>Program</dt>
                             <dd>{{ study_program }}</dd>
                         </div>
+                        <div class="meta-row">
+                            <dt>Last Login Session</dt>
+                            <dd>{{ last_login }}</dd>
+                        </div>
                     </dl>
                     <div class="social-links">
                         <a href="https://github.com/Albhero" class="social-link">GitHub</a>
@@ -50,62 +33,29 @@
                         <a href="mailto:khalifahgigan@gmail.com" class="social-link">Email</a>
                     </div>
                 </div>
-                <div class="skills">
-                    <p class="hero-kicker">Skills</p>
-                    <p class="hero-content">Python Programming</p>
-                    <p class="hero-content-details">
-                        A moderate mastery of programming using the python language. Completed numerous
-                        challenges involving the use of libraries, functions, and data-storing while
-                        keeping efficiency as high as possible.
-                    </p>
-                    <p class="hero-content">Java Programming</p>
-                    <p class="hero-content-details">
-                        A basic mastery of programming using the java language. Learned a variety of useful
-                        functions, object-oriented programming, and completed a project named "Burhan Quest"
-                        featuring complex use of object-oriented programming alongside exception-handling.
-                    </p>
-                    <p class="hero-content">Creative Writing</p>
-                    <p class="hero-content-details">
-                        Extensive experience in writing novels, featuring titles with over 50,000 words alongside
-                        100,000 reads. Includes a moderate skill in grammars and story-telling.
-                    </p>
-                    <p class="hero-content">Digital Illustration</p>
-                    <p class="hero-content-details">
-                        Basic knowledge involving digital illustration and traditional sketching. Features some
-                        experience as a video game illustrator, using both pixel art and 2D illustrations.
-                    </p>
-                </div>
-                <div class="experience">
-                    <p class="hero-kicker">Experience</p>
-                    <p class="hero-content">Programming Mentor</p>
-                    <p class="hero-content-details">
-                        Enrolls as a mentor in the program DDP0. Taught multiple students regarding
-                        python concepts, applications, and programming.
-                    </p>
-                    <p class="hero-content">Team Leader</p>
-                    <p class="hero-content-details">
-                        Works as a team leader in numerous projects within OSIS. The department varies
-                        from time to time, from managing IT to Equipments.
-                    </p>
-                    <p class="hero-content">Project Manager</p>
-                    <p class="hero-content-details">
-                        Works as a project manager that manages two different events. Both events are
-                        internal and functions to make the organization reflect on every happenings in
-                        the past year.
-                    </p>
-                    <p class="hero-content">Writer</p>
-                    <p class="hero-content-details">
-                        Written several novel tittles and achieved over 100,000 reads.
-                    </p>
+                <div class="index-navigations-section">
+                    <h2 class="navigations-header">Navigation</h2>
+                    <article class="navigations-item">
+                        <h3 class="navigations-title">
+                            <a href="{% url 'main:show_experience' %}">Experience</a>
+                        </h3>
+                        <p class="navigations-description">{{ experience }}</p>
+                        <div class="navigations-more-wrapper">
+                            <a href="{% url 'main:show_experience' %}" class="navigations-read-more">See more...</a>
+                        </div>
+                    </article>
+                    <article class="navigations-item">
+                        <h3 class="navigations-title">
+                            <a href="{% url 'main:show_skills' %}">Skills</a>
+                        </h3>
+                        <p class="navigations-description">{{ skills }}</p>
+                        <div class="navigations-more-wrapper">
+                            <a href="{% url 'main:show_skills' %}" class="navigations-read-more">See more...</a>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
     </main>
-
-    <footer class="site-footer">
-        <div class="container">
-            <p>&copy; 2026 {{ name }}. Fakultas Ilmu Komputer, Universitas Indonesia.</p>
-        </div>
-    </footer>
-</body>
+{% endblock content %}
 </html>
